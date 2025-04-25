@@ -15,9 +15,7 @@
 4. Remove all the `printf` statements -- you can do this with the following command: `sed -i '$!N;/\n[[:space:]]*printf/d;P;D' <file.fir>`
 5. Run `firtool --btor2 <file.fir>` to turn your file from a `.fir` file to a `.btor2` file
 
-## To-do
-
-- [ ] Try using the release with debug version
+## How to debug each pass of CIRCT
 
 ## Where things are
 
