@@ -17,6 +17,10 @@
 
 ## How to debug each pass of CIRCT
 
+`firtool Sodor1.fir --btor2 -o output.btor2 -mlir-print-ir-after="convert-hw-to-btor2"` is an example of what you can do
+
+--
+
 ## Where things are
 
 - The place to make it not flatten: `lib/Firtool/Firtool/cpp:441`
