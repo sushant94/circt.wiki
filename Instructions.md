@@ -44,4 +44,7 @@ intDebugInfo, disallowExpressionInliningInPorts, disallowMuxInlining, emitWireIn
 
 ### General thoughts for how to edit this
 
-- 
+#### Steps
+
+- Remove the flatten modules pass
+- Generate separate files for each module (?)
