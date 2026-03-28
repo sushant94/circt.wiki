@@ -10,7 +10,9 @@
 
 1. Generate `.fir` in Chipyard (`sims/verilator` -> `make debug CONFIG=<config>`
 2. Delete annotations (inside `%[[` to the corresponding closing brackets `]]`)
-3. Change all `Mem` to `Reg(Vec(`
+3. Add the following to the `.fir` annotations (with a comma between each JSON, kind of like a list):
+  - `{"class": "sifive.enterprise.firrtl.ConvertMemToRegOfVecAnnotation$"}`
+  - `{"class": "circt.HHoudiniSplitMemsAnnotation"}`
 3. Change the module from `TestHarness` to what you want to look at (`Core` for `Sodor1StageConfig`)
 4. Remove all the `printf` statements -- you can do this with the following command: `sed -i '$!N;/\n[[:space:]]*printf/d;P;D' <file.fir>`
 5. Run `firtool --btor2 <file.fir>` to turn your file from a `.fir` file to a `.btor2` file
