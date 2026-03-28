@@ -10,7 +10,7 @@
 
 1. Generate `.fir` in Chipyard (`sims/verilator` -> `make debug CONFIG=<config>`
 2. Delete annotations (inside `%[[` to the corresponding closing brackets `]]`)
-3. Add the following to the `.fir` annotations (with a comma between each JSON, kind of like a list):
+3. Add the following to the `.fir` annotations (with a comma between each JSON, kind of like a list, but with no trailing comma):
   - `{"class": "sifive.enterprise.firrtl.ConvertMemToRegOfVecAnnotation$"}`
   - `{"class": "circt.HHoudiniSplitMemsAnnotation"}`
 3. Change the module from `TestHarness` to what you want to look at (`Core` for `Sodor1StageConfig`)
