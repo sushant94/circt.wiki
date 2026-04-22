@@ -50,3 +50,58 @@ intDebugInfo, disallowExpressionInliningInPorts, disallowMuxInlining, emitWireIn
 
 - Remove the flatten modules pass
 - Generate separate files for each module (?)
+
+
+## HHoudini FIRRTL Annotations
+
+The HHoudini modular BTOR2++ flow is enabled by emitting BTOR2++:
+
+```
+$ firtool design.fir --format=fir --btor2pp -o design.btor2pp
+```
+
+The following circuit-level annotations control which repeated state structures
+are preserved as wrapper and row modules for downstream memoization:
+
+```
+circuit Top: %[[
+  {"class": "circt.HHoudiniSplitMemsAnnotation"}
+]]
+```
+
+`circt.HHoudiniSplitMemsAnnotation` splits supported FIRRTL memories directly
+into wrapper and row modules. This keeps memories as memory-shaped structures in
+the HHoudini modular output.
+
+```
+circuit Top: %[[
+  {"class": "circt.HHoudiniSplitRegVecsAnnotation"}
+]]
+```
+
+`circt.HHoudiniSplitRegVecsAnnotation` splits only multi-element top-level
+`Reg(Vec(...))` and `RegInit(Vec(...))` values into wrapper and row modules.
+Scalar registers, bundle registers, and one-element vectors are left on the
+normal flattening path. This annotation does not convert memories.
+
+To convert memories to `Reg(Vec(...))` first and then split the resulting vector
+registers, use the existing mem-to-reg annotation together with the HHoudini
+reg-vec annotation:
+
+```
+circuit Top: %[[
+  {"class": "sifive.enterprise.firrtl.ConvertMemToRegOfVecAnnotation$"},
+  {"class": "circt.HHoudiniSplitRegVecsAnnotation"}
+]]
+```
+
+In the BTOR2++ firtool pipeline, memory conversion runs before reg-vec
+splitting, so the produced vector register wrappers appear in the modular
+BTOR2++ and HW IR. `circt.HHoudiniSplitRegVecsAnnotation` by itself leaves
+`firrtl.mem` operations alone.
+
+The flat BTOR2 flow still accepts
+`sifive.enterprise.firrtl.ConvertMemToRegOfVecAnnotation$` and runs the
+mem-to-reg conversion as part of the normal FIRRTL lowering pipeline. The
+HHoudini split-mem and split-reg-vec annotations are intended for modular
+BTOR2++ output; flat BTOR2 lowering ultimately flattens the state structure.
